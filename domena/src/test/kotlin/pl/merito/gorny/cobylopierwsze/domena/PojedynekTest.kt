@@ -69,8 +69,10 @@ class PojedynekTest {
 
     @Test
     fun `po bledzie ocena podaje wlasciwa kolejnosc`() {
-        val gra = gra(zLat(1410, 966))
-        assertEquals(listOf(966, 1410), gra.zle().poprawnaKolejnosc.map { it.rok })
+        repeat(10) { ziarno ->
+            val gra = gra(zLat(1410, 966), ziarno)
+            assertEquals(listOf(966, 1410), gra.zle().poprawnaKolejnosc.map { it.rok })
+        }
     }
 
     @Test
