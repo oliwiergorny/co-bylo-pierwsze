@@ -27,12 +27,12 @@ class SerwisTest {
         assertEquals((1L..6L).toList(), zestawy.map { it.id })
         assertEquals(
             listOf(
-                "Historia informatyki",
+                "Komputery i internet",
                 "Historia Polski",
                 "Gry komputerowe",
                 "Historia świata",
                 "Słynne budowle",
-                "Książki",
+                "Książki i bajki",
             ),
             zestawy.map { it.nazwa },
         )
@@ -46,7 +46,7 @@ class SerwisTest {
         val zestaw = Json.decodeFromString<ZestawZWydarzeniami>(odpowiedz.bodyAsText())
         assertEquals("Historia Polski", zestaw.nazwa)
         assertEquals(1791, zestaw.wydarzenia.single { it.nazwa == "Konstytucja 3 maja" }.rok)
-        assertTrue(zestaw.wydarzenia.any { it.nazwa == "Zjazd gnieźnieński" })
+        assertTrue(zestaw.wydarzenia.any { it.nazwa == "Wybór Jana Pawła II na papieża" })
     }
 
     @Test

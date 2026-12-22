@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.abs
 import kotlin.random.Random
 
 class PojedynekTest {
@@ -83,6 +84,18 @@ class PojedynekTest {
                 val (a, b) = gra.runda.wydarzenia
                 assertEquals(2, gra.runda.wydarzenia.size)
                 assertNotEquals(a.rok, b.rok)
+                gra.nastepnaRunda()
+            }
+        }
+    }
+
+    @Test
+    fun `wydarzenia w pytaniu dzieli co najmniej 20 lat`() {
+        repeat(50) { ziarno ->
+            val gra = gra(zLat(1900, 1910, 1920, 1930, 1940), ziarno)
+            repeat(10) {
+                val (a, b) = gra.runda.wydarzenia
+                assertTrue(abs(a.rok - b.rok) >= 20)
                 gra.nastepnaRunda()
             }
         }
