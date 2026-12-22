@@ -24,7 +24,7 @@ Projekt zaliczeniowy z przedmiotu „Programowanie urządzeń mobilnych”. Auto
 
 | Tryb | Na czym polega | Punkty | Czego potrzebuje |
 |---|---|---|---|
-| Pojedynek | 10 pytań: które z dwóch wydarzeń było wcześniej. Dzieli je co najmniej 20 lat, jeśli zestaw na to pozwala. | 10 za dobrą odpowiedź i 2 więcej za każdą poprzednią z rzędu, najwyżej 20 | 2 wydarzenia z różnych lat |
+| Pojedynek | 10 pytań: które z dwóch wydarzeń było wcześniej. Jeśli zestaw na to pozwala, dzieli je co najmniej 20 lat, a pytania się nie powtarzają. | 10 za dobrą odpowiedź i 2 więcej za każdą poprzednią z rzędu, najwyżej 20 | 2 wydarzenia z różnych lat |
 | Ułóż serię | 3 rundy po 5 wydarzeń do ustawienia po kolei | 1 za każdą dobrze ustawioną parę, najwyżej 10 w rundzie | 5 wydarzeń |
 | Wstaw na oś | Kolejne wydarzenia trafiają na oś czasu | 10 za trafienie, trzeci błąd kończy grę | 5 wydarzeń |
 
@@ -157,18 +157,18 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 ## Testy
 
-| Co | Polecenie | Wynik z 22.12.2026 |
+| Co | Polecenie | Wynik z 23.12.2026 |
 |---|---|---|
-| Jednostkowe domeny | `.\gradlew.bat :domena:test` | 40 z 40 |
+| Jednostkowe domeny | `.\gradlew.bat :domena:test` | 41 z 41 |
 | Jednostkowe aplikacji (ViewModele, repozytorium) | `.\gradlew.bat :app:testDebugUnitTest` | 26 z 26 |
 | Serwis, w tym integracyjne przez HTTP | `.\gradlew.bat :serwis:test` | 6 z 6 |
 | Integracyjne na emulatorze (Room i cała gra) | `.\gradlew.bat :app:connectedDebugAndroidTest` | 10 z 10 |
-| Mutacyjne domeny (Pitest) | `.\gradlew.bat :domena:pitest` | 122 ze 140 mutantów zabitych, 87% |
+| Mutacyjne domeny (Pitest) | `.\gradlew.bat :domena:pitest` | 124 ze 142 mutantów zabitych, 87% |
 | Lint | `.\gradlew.bat :app:lintDebug` | 0 błędów |
 
 Kod powstawał w cyklu TDD: w historii commitów test jest przed kodem, który go spełnia („najpierw test”).
 
-**Pitest:** pokrycie linii to 95% (148 ze 156), a budowanie nie przechodzi poniżej 80% zabitych mutantów. Pominięte są tylko serializery JSON, które generuje kompilator. Pozostałe 18 mutantów to głównie kod, który Kotlin dopisuje sam (domyślne metody interfejsów i wnętrze `count`, `all`, `sortedBy`).
+**Pitest:** pokrycie linii to 95% (153 ze 161), a budowanie nie przechodzi poniżej 80% zabitych mutantów. Pominięte są tylko serializery JSON, które generuje kompilator. Pozostałe 18 mutantów to głównie kod, który Kotlin dopisuje sam (domyślne metody interfejsów i wnętrze `count`, `all`, `sortedBy`).
 
 **Pitest na Windowsie nie znajduje testów, gdy ścieżka do projektu ma polskie znaki.** Wtedy podłącz folder jako dysk i uruchom go stamtąd:
 
@@ -198,7 +198,7 @@ Wersje są w [libs.versions.toml](gradle/libs.versions.toml).
 | Wymaganie | Gdzie |
 |---|---|
 | Kotlin | Cały kod, bez plików Java |
-| Git i GitHub | To repozytorium, commity po każdym etapie, tag `v1.2` |
+| Git i GitHub | To repozytorium, commity po każdym etapie, tag `v1.3` |
 | Singleton | `Baza.pobierz` w [Baza.kt](app/src/main/kotlin/pl/merito/gorny/cobylopierwsze/dane/Baza.kt), `object ZasadyPunktacji`, `object KatalogZestawow` |
 | MVVM („MVVC”) | Pakiety `ui/*` (ekran i ViewModel) oraz [Repozytorium.kt](app/src/main/kotlin/pl/merito/gorny/cobylopierwsze/dane/Repozytorium.kt) |
 | Clean Code, No Dead Code | Krótkie funkcje, nazwy po polsku, zero błędów lint, brak nieużywanych zasobów i importów |

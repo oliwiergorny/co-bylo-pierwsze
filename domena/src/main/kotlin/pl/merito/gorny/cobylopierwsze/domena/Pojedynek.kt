@@ -34,6 +34,8 @@ class Pojedynek(
         val rok = pierwsze.single().rok
         val odlegle = wydarzenia.filter { abs(it.rok - rok) >= LATWA_ROZNICA_LAT }
         val rywale = odlegle.ifEmpty { wydarzenia.filter { it.rok != rok } }
-        return (pierwsze + wylosuj(rywale, 1, uzyte)).also { uzyte = uzyte + it }
+        val bylyRazem = uzyte.chunked(2).filter { pierwsze.single() in it }.flatten()
+        val nowi = (rywale - bylyRazem.toSet()).ifEmpty { rywale }
+        return (pierwsze + wylosuj(nowi, 1, uzyte)).also { uzyte = uzyte + it }
     }
 }
