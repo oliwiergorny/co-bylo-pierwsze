@@ -102,6 +102,15 @@ class PojedynekTest {
     }
 
     @Test
+    fun `to samo pytanie nie pada dwa razy w jednej grze`() {
+        repeat(50) { ziarno ->
+            val gra = gra(zLat(1972, 1980, 1985, 1989, 1994, 1997, 2000, 2007, 2011, 2016, 2020, 2023), ziarno)
+            val pytania = List(10) { gra.runda.wydarzenia.toSet().also { gra.nastepnaRunda() } }
+            assertEquals(10, pytania.distinct().size)
+        }
+    }
+
+    @Test
     fun `wydarzenia powtarzaja sie dopiero gdy pula sie skonczy`() {
         repeat(20) { ziarno ->
             val gra = gra(zLat(*IntArray(20) { 1900 + it }), ziarno)
