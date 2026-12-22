@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -83,7 +84,11 @@ private fun TrescGry(
             }
         },
     ) { marginesy ->
-        Column(Modifier.padding(marginesy)) {
+        Column(
+            Modifier
+                .padding(marginesy)
+                .consumeWindowInsets(marginesy),
+        ) {
             Postep(stan.runda, rodzaj)
             AnimatedContent(
                 targetState = stan,

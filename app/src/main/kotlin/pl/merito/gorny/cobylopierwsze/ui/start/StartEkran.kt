@@ -1,9 +1,11 @@
 package pl.merito.gorny.cobylopierwsze.ui.start
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -40,7 +42,9 @@ fun StartEkran(
     Scaffold(bottomBar = { GlownyPrzycisk(R.string.stworz_zestaw, onNowyZestaw) }) { marginesy ->
         Column(Modifier.padding(marginesy)) {
             Powitanie()
-            zestawy?.let { ListaZestawow(it, onZestaw, Modifier.weight(1f)) }
+            Box(Modifier.weight(1f)) {
+                zestawy?.let { ListaZestawow(it, onZestaw) }
+            }
             Row(
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -69,9 +73,9 @@ private fun Powitanie() {
 }
 
 @Composable
-private fun ListaZestawow(zestawy: List<ZestawNaLiscie>, onZestaw: (Long) -> Unit, modifier: Modifier) {
+private fun ListaZestawow(zestawy: List<ZestawNaLiscie>, onZestaw: (Long) -> Unit) {
     LazyColumn(
-        modifier = modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
