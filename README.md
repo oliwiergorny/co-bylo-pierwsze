@@ -47,7 +47,7 @@ Aplikacja używa wzorca MVVM (w wymaganiach zapisanego jako „MVVC”): ekran �
 Kod grafu: [Nawigacja.kt](app/src/main/kotlin/pl/merito/gorny/cobylopierwsze/ui/nawigacja/Nawigacja.kt), trasy z argumentami: [Trasy.kt](app/src/main/kotlin/pl/merito/gorny/cobylopierwsze/ui/nawigacja/Trasy.kt).
 
 ```mermaid
-flowchart LR
+flowchart TD
     Start -->|zestawId| Szczegoly[Szczegóły zestawu]
     Start --> NowyZestaw[Formularz zestawu]
     Start --> Pobieranie[Zestawy do pobrania]
@@ -64,30 +64,11 @@ Po skończonej grze ekran gry znika ze stosu, więc „Wstecz” na ekranie wyni
 
 ### Model danych
 
-```mermaid
-erDiagram
-    zestawy ||--o{ wydarzenia : zawiera
-    zestawy ||--o{ wyniki : ma
-    zestawy {
-        Long id PK
-        String nazwa
-        Long usunietoO "null = aktywny"
-    }
-    wydarzenia {
-        Long id PK
-        Long zestawId FK
-        String nazwa
-        Int rok "p.n.e. = liczba ujemna"
-        String ciekawostka
-    }
-    wyniki {
-        Long id PK
-        Long zestawId FK
-        String tryb
-        Int punkty
-        Long zagranoO
-    }
-```
+| Tabela | Kolumny | Relacja |
+|---|---|---|
+| `zestawy` | `id`, `nazwa`, `usunietoO` (`null` oznacza zestaw aktywny) | |
+| `wydarzenia` | `id`, `zestawId`, `nazwa`, `rok` (p.n.e. jako liczba ujemna), `ciekawostka` | wiele wydarzeń w jednym zestawie, klucz obcy `zestawId` |
+| `wyniki` | `id`, `zestawId`, `tryb`, `punkty`, `zagranoO` | wiele wyników jednego zestawu, klucz obcy `zestawId` |
 
 - **Soft delete:** przeniesienie do kosza wpisuje czas do `usunietoO`. Przywrócenie wpisuje tam `null`.
 - **Hard delete:** „Usuń na stałe” kasuje wiersz, a `ForeignKey.CASCADE` kasuje też wydarzenia i wyniki zestawu.
