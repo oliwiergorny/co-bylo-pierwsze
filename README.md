@@ -217,4 +217,3 @@ Wersje są w [libs.versions.toml](gradle/libs.versions.toml).
 | Testy jednostkowe | `domena/src/test`, `app/src/test` |
 | Testy integracyjne | [SerwisTest.kt](serwis/src/test/kotlin/pl/merito/gorny/cobylopierwsze/serwis/SerwisTest.kt), [BazaTest.kt](app/src/androidTest/kotlin/pl/merito/gorny/cobylopierwsze/dane/BazaTest.kt), [CalaGraTest.kt](app/src/androidTest/kotlin/pl/merito/gorny/cobylopierwsze/ui/CalaGraTest.kt) |
 | Testy mutacyjne | Pitest w [domena/build.gradle.kts](domena/build.gradle.kts) |
-| Praca w grupach | Projekt jednoosobowy |
