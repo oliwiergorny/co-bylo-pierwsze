@@ -15,6 +15,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import pl.merito.gorny.cobylopierwsze.dane.Baza
 import pl.merito.gorny.cobylopierwsze.dane.Repozytorium
+import pl.merito.gorny.cobylopierwsze.dane.utworzZestawyApi
 import pl.merito.gorny.cobylopierwsze.domena.Walidator
 import pl.merito.gorny.cobylopierwsze.domena.Wydarzenie
 import pl.merito.gorny.cobylopierwsze.ui.motyw.Motyw
@@ -32,7 +33,7 @@ class CalaGraTest {
     fun uruchomAplikacje() {
         val kontekst = InstrumentationRegistry.getInstrumentation().targetContext
         baza = Room.inMemoryDatabaseBuilder(kontekst, Baza::class.java).build()
-        val repozytorium = Repozytorium(baza.zestawDao(), baza.wydarzenieDao(), baza.wynikDao())
+        val repozytorium = Repozytorium(baza.zestawDao(), baza.wydarzenieDao(), baza.wynikDao(), utworzZestawyApi())
         runBlocking {
             val id = repozytorium.zapiszZestaw(0, "Dwa wydarzenia")
             repozytorium.zapiszWydarzenie(id, Wydarzenie(0, "Założenie miasta", -753))

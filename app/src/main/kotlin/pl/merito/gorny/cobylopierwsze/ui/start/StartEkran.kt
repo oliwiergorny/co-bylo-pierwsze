@@ -35,6 +35,7 @@ fun StartEkran(
     viewModel: StartViewModel,
     onZestaw: (Long) -> Unit,
     onNowyZestaw: () -> Unit,
+    onPobieranie: () -> Unit,
     onKosz: () -> Unit,
 ) {
     val zestawy by viewModel.zestawy.collectAsStateWithLifecycle()
@@ -49,6 +50,7 @@ fun StartEkran(
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                DodatkowyPrzycisk(R.string.pobierz_zestawy, onPobieranie, Modifier.weight(3f), R.drawable.ikona_pobierz)
                 DodatkowyPrzycisk(R.string.kosz, onKosz, Modifier.weight(2f), R.drawable.ikona_kosz)
             }
         }

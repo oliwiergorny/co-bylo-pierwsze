@@ -8,6 +8,7 @@ class Repozytorium(
     private val zestawDao: ZestawDao,
     private val wydarzenieDao: WydarzenieDao,
     private val wynikDao: WynikDao,
+    private val api: ZestawyApi,
     private val zegar: () -> Long = System::currentTimeMillis,
 ) {
     fun zestawy() = zestawDao.aktywne()
@@ -21,6 +22,14 @@ class Repozytorium(
         if (id == 0L) return zestawDao.dodaj(ZestawEntity(nazwa = nazwa.trim()))
         zestawDao.zmienNazwe(id, nazwa.trim())
         return id
+    }
+
+    suspend fun zestawyZSerwisu() = api.zestawy()
+
+    /** Pobiera zestaw z serwisu i zapisuje go w bazie jako zwykły zestaw, który można edytować. */
+    suspend fun pobierzZestaw(id: Long) {
+        val zestaw = api.zestaw(id)
+        zestawDao.dodajZWydarzeniami(zestaw.nazwa, zestaw.wydarzenia)
     }
 
     suspend fun przeniesDoKosza(id: Long) = zestawDao.ustawUsunietoO(id, zegar())

@@ -126,4 +126,12 @@
     <string name="usun_na_stale">Usuń na stałe</string>
     <string name="usun_na_stale_pytanie">Usunąć „%s” na stałe?</string>
     <string name="usun_na_stale_opis">Znikną też wszystkie wydarzenia i wyniki z tego zestawu. Tego nie da się cofnąć.</string>
+
+    <!-- Pobieranie -->
+    <string name="zestawy_do_pobrania">Zestawy do pobrania</string>
+    <string name="wczytywanie">Szukam zestawów…</string>
+    <string name="pobierz">Pobierz</string>
+    <string name="pobrany">Masz już ten zestaw</string>
+    <string name="brak_polaczenia">Nie udało się połączyć. Możesz dalej grać w swoje zestawy.</string>
+    <string name="sprobuj_ponownie">Spróbuj ponownie</string>
 </resources>

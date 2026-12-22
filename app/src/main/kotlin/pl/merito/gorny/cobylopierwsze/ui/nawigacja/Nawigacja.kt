@@ -17,6 +17,8 @@ import pl.merito.gorny.cobylopierwsze.ui.gra.GraEkran
 import pl.merito.gorny.cobylopierwsze.ui.gra.GraViewModel
 import pl.merito.gorny.cobylopierwsze.ui.kosz.KoszEkran
 import pl.merito.gorny.cobylopierwsze.ui.kosz.KoszViewModel
+import pl.merito.gorny.cobylopierwsze.ui.pobieranie.PobieranieEkran
+import pl.merito.gorny.cobylopierwsze.ui.pobieranie.PobieranieViewModel
 import pl.merito.gorny.cobylopierwsze.ui.start.StartEkran
 import pl.merito.gorny.cobylopierwsze.ui.start.StartViewModel
 import pl.merito.gorny.cobylopierwsze.ui.szczegoly.SzczegolyEkran
@@ -36,6 +38,7 @@ fun Nawigacja(repozytorium: Repozytorium, walidator: Walidator) {
                 viewModel = viewModel { StartViewModel(repozytorium) },
                 onZestaw = { nawigator.idzDo(Szczegoly(it)) },
                 onNowyZestaw = { nawigator.idzDo(FormularzZestawu()) },
+                onPobieranie = { nawigator.idzDo(Pobieranie) },
                 onKosz = { nawigator.idzDo(Kosz) },
             )
         }
@@ -90,6 +93,9 @@ fun Nawigacja(repozytorium: Repozytorium, walidator: Walidator) {
         }
         composable<Kosz> {
             KoszEkran(viewModel = viewModel { KoszViewModel(repozytorium) }, onWstecz = wstecz)
+        }
+        composable<Pobieranie> {
+            PobieranieEkran(viewModel = viewModel { PobieranieViewModel(repozytorium) }, onWstecz = wstecz)
         }
     }
 }

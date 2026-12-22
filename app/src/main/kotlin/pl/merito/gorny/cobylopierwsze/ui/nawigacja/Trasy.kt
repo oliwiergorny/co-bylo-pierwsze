@@ -24,3 +24,6 @@ data class Wynik(val zestawId: Long, val tryb: RodzajTrybu, val wynikId: Long)
 
 @Serializable
 data object Kosz
+
+@Serializable
+data object Pobieranie
