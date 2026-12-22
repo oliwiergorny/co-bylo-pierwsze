@@ -38,7 +38,7 @@ Aplikacja używa wzorca MVVM (w wymaganiach zapisanego jako „MVVC”): ekran �
 |---|---|
 | `domena` | Zasady gry, walidacja i modele. Czysty Kotlin, bez Androida. |
 | `app` | Aplikacja: ekrany w Compose, ViewModele, repozytorium, Room i Retrofit. |
-| `serwis` | Mikroserwis REST w Ktorze, z trzema zestawami do pobrania. |
+| `serwis` | Mikroserwis REST w Ktorze, z sześcioma zestawami do pobrania. |
 
 `app` i `serwis` zależą od `domena`, więc oba korzystają z tych samych modeli.
 
@@ -73,7 +73,14 @@ Po skończonej grze ekran gry znika ze stosu, więc „Wstecz” na ekranie wyni
 - **Soft delete:** przeniesienie do kosza wpisuje czas do `usunietoO`. Przywrócenie wpisuje tam `null`.
 - **Hard delete:** „Usuń na stałe” kasuje wiersz, a `ForeignKey.CASCADE` kasuje też wydarzenia i wyniki zestawu.
 
-Przy pierwszym uruchomieniu w bazie jest zestaw „Wynalazki”. Źródła wszystkich dat: [docs/zrodla-dat.md](docs/zrodla-dat.md).
+### Zestawy wydarzeń
+
+Razem 149 wydarzeń z dziesięciu dziedzin, każde z rokiem i ciekawostką:
+
+- **od razu w aplikacji:** Wynalazki, Kosmos, Sport, Film i muzyka
+- **do pobrania z serwisu:** Historia informatyki, Historia Polski, Gry komputerowe, Historia świata, Słynne budowle, Książki
+
+Zestawy startowe trafiają do bazy tylko przy jej tworzeniu, czyli przy pierwszym uruchomieniu. Po aktualizacji ze starszej wersji nowe pojawią się dopiero po ponownej instalacji. Źródła wszystkich dat: [docs/zrodla-dat.md](docs/zrodla-dat.md).
 
 ## Uruchomienie
 
@@ -118,7 +125,10 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 [
   {"id": 1, "nazwa": "Historia informatyki", "liczbaWydarzen": 15},
   {"id": 2, "nazwa": "Historia Polski", "liczbaWydarzen": 15},
-  {"id": 3, "nazwa": "Gry komputerowe", "liczbaWydarzen": 15}
+  {"id": 3, "nazwa": "Gry komputerowe", "liczbaWydarzen": 15},
+  {"id": 4, "nazwa": "Historia świata", "liczbaWydarzen": 15},
+  {"id": 5, "nazwa": "Słynne budowle", "liczbaWydarzen": 15},
+  {"id": 6, "nazwa": "Książki", "liczbaWydarzen": 15}
 ]
 ```
 
@@ -150,7 +160,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 | Co | Polecenie | Wynik z 22.12.2026 |
 |---|---|---|
 | Jednostkowe domeny | `.\gradlew.bat :domena:test` | 39 z 39 |
-| Jednostkowe aplikacji (ViewModele, repozytorium) | `.\gradlew.bat :app:testDebugUnitTest` | 25 z 25 |
+| Jednostkowe aplikacji (ViewModele, repozytorium) | `.\gradlew.bat :app:testDebugUnitTest` | 26 z 26 |
 | Serwis, w tym integracyjne przez HTTP | `.\gradlew.bat :serwis:test` | 6 z 6 |
 | Integracyjne na emulatorze (Room i cała gra) | `.\gradlew.bat :app:connectedDebugAndroidTest` | 10 z 10 |
 | Mutacyjne domeny (Pitest) | `.\gradlew.bat :domena:pitest` | 117 ze 135 mutantów zabitych, 87% |

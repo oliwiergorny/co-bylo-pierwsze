@@ -23,7 +23,7 @@ abstract class Baza : RoomDatabase() {
         fun pobierz(kontekst: Context): Baza =
             instancja ?: synchronized(this) {
                 instancja ?: Room.databaseBuilder(kontekst.applicationContext, Baza::class.java, "zestawy.db")
-                    .addCallback(DodajZestawStartowy)
+                    .addCallback(DodajZestawyStartowe)
                     .build()
                     .also { instancja = it }
             }
