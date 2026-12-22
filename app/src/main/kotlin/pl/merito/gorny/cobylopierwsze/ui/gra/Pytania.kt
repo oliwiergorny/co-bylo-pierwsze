@@ -2,6 +2,7 @@ package pl.merito.gorny.cobylopierwsze.ui.gra
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,6 +12,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -43,32 +46,41 @@ import pl.merito.gorny.cobylopierwsze.ui.wspolne.GlownyPrzycisk
 import pl.merito.gorny.cobylopierwsze.ui.wspolne.Karta
 import pl.merito.gorny.cobylopierwsze.ui.wspolne.PrzyciskIkona
 
+/** Każdy przycisk zajmuje co najmniej tę część wysokości, a przy długim tekście rośnie. */
+private const val WYSOKOSC_PRZYCISKU = 0.38f
+
 @Composable
 fun PytaniePojedynku(runda: Runda, onOdpowiedz: (List<Wydarzenie>) -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Text(stringResource(R.string.co_bylo_wczesniej), style = MaterialTheme.typography.headlineMedium)
-        runda.wydarzenia.forEach { wybrane ->
-            Surface(
-                onClick = { onOdpowiedz(listOf(wybrane) + (runda.wydarzenia - wybrane)) },
-                shape = MaterialTheme.shapes.large,
-                color = Zolty,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-            ) {
-                Box(Modifier.padding(20.dp), contentAlignment = Alignment.Center) {
-                    Text(
-                        wybrane.nazwa,
-                        style = MaterialTheme.typography.headlineMedium,
-                        textAlign = TextAlign.Center,
-                    )
-                }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wysokosc = maxHeight * WYSOKOSC_PRZYCISKU
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(stringResource(R.string.co_bylo_wczesniej), style = MaterialTheme.typography.headlineMedium)
+            runda.wydarzenia.forEach { wybrane ->
+                PrzyciskWydarzenia(
+                    nazwa = wybrane.nazwa,
+                    onClick = { onOdpowiedz(listOf(wybrane) + (runda.wydarzenia - wybrane)) },
+                    modifier = Modifier.heightIn(min = wysokosc),
+                )
             }
+        }
+    }
+}
+
+@Composable
+private fun PrzyciskWydarzenia(nazwa: String, onClick: () -> Unit, modifier: Modifier) {
+    Surface(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        color = Zolty,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Box(Modifier.padding(20.dp), contentAlignment = Alignment.Center) {
+            Text(nazwa, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         }
     }
 }

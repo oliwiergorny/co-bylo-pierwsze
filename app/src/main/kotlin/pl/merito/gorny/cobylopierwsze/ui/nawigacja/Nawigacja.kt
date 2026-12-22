@@ -1,5 +1,8 @@
 package pl.merito.gorny.cobylopierwsze.ui.nawigacja
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -26,13 +29,20 @@ import pl.merito.gorny.cobylopierwsze.ui.szczegoly.SzczegolyViewModel
 import pl.merito.gorny.cobylopierwsze.ui.wynik.WynikEkran
 import pl.merito.gorny.cobylopierwsze.ui.wynik.WynikViewModel
 
+private const val CZAS_PRZEJSCIA_MS = 250
+
 /** Graf nawigacji całej aplikacji. */
 @Composable
 fun Nawigacja(repozytorium: Repozytorium, walidator: Walidator) {
     val nawigator = rememberNavController()
     val wstecz: () -> Unit = { nawigator.navigateUp() }
 
-    NavHost(nawigator, startDestination = Start) {
+    NavHost(
+        navController = nawigator,
+        startDestination = Start,
+        enterTransition = { fadeIn(tween(CZAS_PRZEJSCIA_MS)) },
+        exitTransition = { fadeOut(tween(CZAS_PRZEJSCIA_MS)) },
+    ) {
         composable<Start> {
             StartEkran(
                 viewModel = viewModel { StartViewModel(repozytorium) },

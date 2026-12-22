@@ -1,8 +1,8 @@
 # Źródła dat
 
-Daty sprawdziłem 22.12.2026. Ciekawostki są napisane własnymi słowami na podstawie tych samych artykułów.
+Daty sprawdzone 22.12.2026. Ciekawostki są napisane własnymi słowami na podstawie tych samych artykułów.
 
-Pominąłem wydarzenia, których rok jest sporny, na przykład chrzest Polski (źródła średniowieczne podają różne daty) i Tetris (1984 albo 1985).
+Pominięte są wydarzenia, których rok jest sporny, na przykład chrzest Polski (źródła średniowieczne podają różne daty) i Tetris (1984 albo 1985).
 
 ## Wynalazki (w aplikacji)
 
@@ -52,7 +52,7 @@ Pominąłem wydarzenia, których rok jest sporny, na przykład chrzest Polski (�
 | 1241 | Bitwa pod Legnicą | [Bitwa pod Legnicą](https://pl.wikipedia.org/wiki/Bitwa_pod_Legnic%C4%85) |
 | 1364 | Założenie Akademii Krakowskiej | [Uniwersytet Jagielloński](https://pl.wikipedia.org/wiki/Uniwersytet_Jagiello%C5%84ski) |
 | 1410 | Bitwa pod Grunwaldem | [Bitwa pod Grunwaldem](https://pl.wikipedia.org/wiki/Bitwa_pod_Grunwaldem) |
-| 1525 | Hołd pruski | [Hołd pruski](https://pl.wikipedia.org/wiki/Ho%C5%82d_pruski) |
+| 1525 | Hołd pruski | [Hołd pruski 1525](https://pl.wikipedia.org/wiki/Ho%C5%82d_pruski_1525) |
 | 1569 | Unia lubelska | [Unia lubelska](https://pl.wikipedia.org/wiki/Unia_lubelska) |
 | 1683 | Odsiecz wiedeńska | [Bitwa pod Wiedniem](https://pl.wikipedia.org/wiki/Bitwa_pod_Wiedniem) |
 | 1791 | Konstytucja 3 maja | [Konstytucja 3 maja](https://pl.wikipedia.org/wiki/Konstytucja_3_maja) |
