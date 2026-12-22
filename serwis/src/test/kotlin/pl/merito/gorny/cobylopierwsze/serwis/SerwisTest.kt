@@ -20,12 +20,22 @@ class SerwisTest {
     }
 
     @Test
-    fun `lista ma trzy zestawy z liczba wydarzen`() = test {
+    fun `lista ma szesc zestawow z liczba wydarzen`() = test {
         val odpowiedz = client.get("/zestawy")
         assertEquals(HttpStatusCode.OK, odpowiedz.status)
         val zestawy = Json.decodeFromString<List<ZestawNaLiscie>>(odpowiedz.bodyAsText())
-        assertEquals(listOf(1L, 2L, 3L), zestawy.map { it.id })
-        assertEquals(listOf("Historia informatyki", "Historia Polski", "Gry komputerowe"), zestawy.map { it.nazwa })
+        assertEquals((1L..6L).toList(), zestawy.map { it.id })
+        assertEquals(
+            listOf(
+                "Historia informatyki",
+                "Historia Polski",
+                "Gry komputerowe",
+                "Historia świata",
+                "Słynne budowle",
+                "Książki",
+            ),
+            zestawy.map { it.nazwa },
+        )
         assertTrue(zestawy.all { it.liczbaWydarzen in 12..15 })
     }
 

@@ -5,6 +5,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.merito.gorny.cobylopierwsze.domena.Walidator
+import kotlin.math.abs
 
 class KatalogZestawowTest {
     private val walidator = Walidator(biezacyRok = 2026)
@@ -21,7 +22,7 @@ class KatalogZestawowTest {
     fun `kazde wydarzenie spelnia zasady walidacji i ma ciekawostke`() {
         KatalogZestawow.zestawy.flatMap { it.wydarzenia }.forEach {
             assertNull(it.nazwa, walidator.sprawdzNazwe(it.nazwa))
-            assertNull(it.nazwa, walidator.sprawdzRok(it.rok.toString(), pne = false))
+            assertNull(it.nazwa, walidator.sprawdzRok(abs(it.rok).toString(), pne = it.rok < 0))
             assertNull(it.nazwa, walidator.sprawdzCiekawostke(it.ciekawostka))
             assertTrue(it.nazwa, it.ciekawostka.isNotEmpty())
         }

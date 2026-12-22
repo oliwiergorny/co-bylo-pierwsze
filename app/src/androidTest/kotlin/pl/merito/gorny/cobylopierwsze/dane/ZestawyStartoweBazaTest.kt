@@ -14,11 +14,11 @@ import org.junit.runner.RunWith
 private const val PLIK = "test-startowy.db"
 
 @RunWith(AndroidJUnit4::class)
-class ZestawStartowyBazaTest {
+class ZestawyStartoweBazaTest {
     private val kontekst = InstrumentationRegistry.getInstrumentation().targetContext
 
     private fun otworz() =
-        Room.databaseBuilder(kontekst, Baza::class.java, PLIK).addCallback(DodajZestawStartowy).build()
+        Room.databaseBuilder(kontekst, Baza::class.java, PLIK).addCallback(DodajZestawyStartowe).build()
 
     @After
     fun posprzataj() {
@@ -26,13 +26,17 @@ class ZestawStartowyBazaTest {
     }
 
     @Test
-    fun nowaBazaMaWynalazkiAleUsunieteNieWracajaPoPonownymOtwarciu() = runBlocking {
+    fun nowaBazaMaZestawyStartoweAleUsunieteNieWracajaPoPonownymOtwarciu() = runBlocking {
         val pierwszeOtwarcie = otworz()
-        val zestaw = pierwszeOtwarcie.zestawDao().aktywne().first().single()
-        assertEquals("Wynalazki", zestaw.nazwa)
-        assertEquals(DodajZestawStartowy.wydarzenia.size, zestaw.liczbaWydarzen)
-        pierwszeOtwarcie.zestawDao().ustawUsunietoO(zestaw.id, 1_000L)
-        pierwszeOtwarcie.zestawDao().usunNaStale(zestaw.id)
+        val zestawy = pierwszeOtwarcie.zestawDao().aktywne().first()
+        assertEquals(
+            DodajZestawyStartowe.zestawy.mapValues { it.value.size },
+            zestawy.associate { it.nazwa to it.liczbaWydarzen },
+        )
+        zestawy.forEach {
+            pierwszeOtwarcie.zestawDao().ustawUsunietoO(it.id, 1_000L)
+            pierwszeOtwarcie.zestawDao().usunNaStale(it.id)
+        }
         pierwszeOtwarcie.close()
 
         val drugieOtwarcie = otworz()
