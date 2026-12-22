@@ -1,0 +1,29 @@
+package pl.merito.gorny.cobylopierwsze.serwis
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import pl.merito.gorny.cobylopierwsze.domena.Walidator
+
+class KatalogZestawowTest {
+    private val walidator = Walidator(biezacyRok = 2026)
+
+    @Test
+    fun `kazdy zestaw ma od 12 do 15 wydarzen z roznych lat`() {
+        KatalogZestawow.zestawy.forEach { zestaw ->
+            assertTrue(zestaw.nazwa, zestaw.wydarzenia.size in 12..15)
+            assertEquals(zestaw.nazwa, zestaw.wydarzenia.size, zestaw.wydarzenia.distinctBy { it.rok }.size)
+        }
+    }
+
+    @Test
+    fun `kazde wydarzenie spelnia zasady walidacji i ma ciekawostke`() {
+        KatalogZestawow.zestawy.flatMap { it.wydarzenia }.forEach {
+            assertNull(it.nazwa, walidator.sprawdzNazwe(it.nazwa))
+            assertNull(it.nazwa, walidator.sprawdzRok(it.rok.toString(), pne = false))
+            assertNull(it.nazwa, walidator.sprawdzCiekawostke(it.ciekawostka))
+            assertTrue(it.nazwa, it.ciekawostka.isNotEmpty())
+        }
+    }
+}

@@ -11,7 +11,7 @@ import pl.merito.gorny.cobylopierwsze.domena.Wydarzenie
 class RepozytoriumTest {
     private val baza = FakeBaza()
     private val repozytorium =
-        Repozytorium(baza.zestawDao, baza.wydarzenieDao, baza.wynikDao, zegar = { 5_000L })
+        Repozytorium(baza.zestawDao, baza.wydarzenieDao, baza.wynikDao, FakeApi(), zegar = { 5_000L })
 
     @Test
     fun `nowy zestaw dostaje id, a zapis z id zmienia nazwe`() = runTest {

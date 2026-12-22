@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
+import pl.merito.gorny.cobylopierwsze.dane.FakeApi
 import pl.merito.gorny.cobylopierwsze.dane.FakeBaza
 import pl.merito.gorny.cobylopierwsze.dane.Repozytorium
 import pl.merito.gorny.cobylopierwsze.domena.Wydarzenie
@@ -17,7 +18,8 @@ import pl.merito.gorny.cobylopierwsze.domena.Wydarzenie
 @OptIn(ExperimentalCoroutinesApi::class)
 abstract class ViewModelTest {
     private val baza = FakeBaza()
-    protected val repozytorium = Repozytorium(baza.zestawDao, baza.wydarzenieDao, baza.wynikDao)
+    protected val api = FakeApi()
+    protected val repozytorium = Repozytorium(baza.zestawDao, baza.wydarzenieDao, baza.wynikDao, api)
 
     @Before
     fun ustawWatek() = Dispatchers.setMain(UnconfinedTestDispatcher())
