@@ -1,6 +1,10 @@
 package pl.merito.gorny.cobylopierwsze.domena
 
+import kotlin.math.abs
 import kotlin.random.Random
+
+/** Przy tak odległych datach odpowie też ktoś, kto nie zna dokładnych lat. */
+private const val LATWA_ROZNICA_LAT = 20
 
 /** Dwa wydarzenia, gracz wskazuje wcześniejsze. */
 class Pojedynek(
@@ -27,7 +31,9 @@ class Pojedynek(
 
     private fun wylosujPare(): List<Wydarzenie> {
         val pierwsze = wylosuj(wydarzenia, 1, uzyte)
-        val zInnegoRoku = wydarzenia.filter { it.rok != pierwsze.single().rok }
-        return (pierwsze + wylosuj(zInnegoRoku, 1, uzyte)).also { uzyte = uzyte + it }
+        val rok = pierwsze.single().rok
+        val odlegle = wydarzenia.filter { abs(it.rok - rok) >= LATWA_ROZNICA_LAT }
+        val rywale = odlegle.ifEmpty { wydarzenia.filter { it.rok != rok } }
+        return (pierwsze + wylosuj(rywale, 1, uzyte)).also { uzyte = uzyte + it }
     }
 }

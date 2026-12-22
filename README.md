@@ -24,7 +24,7 @@ Projekt zaliczeniowy z przedmiotu „Programowanie urządzeń mobilnych”. Auto
 
 | Tryb | Na czym polega | Punkty | Czego potrzebuje |
 |---|---|---|---|
-| Pojedynek | 10 pytań: które z dwóch wydarzeń było wcześniej | 10 za dobrą odpowiedź i 2 więcej za każdą poprzednią z rzędu, najwyżej 20 | 2 wydarzenia z różnych lat |
+| Pojedynek | 10 pytań: które z dwóch wydarzeń było wcześniej. Dzieli je co najmniej 20 lat, jeśli zestaw na to pozwala. | 10 za dobrą odpowiedź i 2 więcej za każdą poprzednią z rzędu, najwyżej 20 | 2 wydarzenia z różnych lat |
 | Ułóż serię | 3 rundy po 5 wydarzeń do ustawienia po kolei | 1 za każdą dobrze ustawioną parę, najwyżej 10 w rundzie | 5 wydarzeń |
 | Wstaw na oś | Kolejne wydarzenia trafiają na oś czasu | 10 za trafienie, trzeci błąd kończy grę | 5 wydarzeń |
 
@@ -75,10 +75,10 @@ Po skończonej grze ekran gry znika ze stosu, więc „Wstecz” na ekranie wyni
 
 ### Zestawy wydarzeń
 
-Razem 149 wydarzeń z dziesięciu dziedzin, każde z rokiem i ciekawostką:
+Gra jest dla każdego, także dla kogoś, kto nie zna dat. Dlatego w zestawach są tylko znane wydarzenia, a pierwszy zestaw to mieszanka tych najbardziej znanych. Jest 10 zestawów po 12–15 wydarzeń, każde z rokiem i ciekawostką:
 
-- **od razu w aplikacji:** Wynalazki, Kosmos, Sport, Film i muzyka
-- **do pobrania z serwisu:** Historia informatyki, Historia Polski, Gry komputerowe, Historia świata, Słynne budowle, Książki
+- **od razu w aplikacji:** Na rozgrzewkę, Wynalazki, Film i muzyka, Sport
+- **do pobrania z serwisu:** Komputery i internet, Historia Polski, Gry komputerowe, Historia świata, Słynne budowle, Książki i bajki
 
 Zestawy startowe trafiają do bazy tylko przy jej tworzeniu, czyli przy pierwszym uruchomieniu. Po aktualizacji ze starszej wersji nowe pojawią się dopiero po ponownej instalacji. Źródła wszystkich dat: [docs/zrodla-dat.md](docs/zrodla-dat.md).
 
@@ -123,12 +123,12 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 ```json
 [
-  {"id": 1, "nazwa": "Historia informatyki", "liczbaWydarzen": 15},
+  {"id": 1, "nazwa": "Komputery i internet", "liczbaWydarzen": 13},
   {"id": 2, "nazwa": "Historia Polski", "liczbaWydarzen": 15},
-  {"id": 3, "nazwa": "Gry komputerowe", "liczbaWydarzen": 15},
+  {"id": 3, "nazwa": "Gry komputerowe", "liczbaWydarzen": 12},
   {"id": 4, "nazwa": "Historia świata", "liczbaWydarzen": 15},
-  {"id": 5, "nazwa": "Słynne budowle", "liczbaWydarzen": 15},
-  {"id": 6, "nazwa": "Książki", "liczbaWydarzen": 15}
+  {"id": 5, "nazwa": "Słynne budowle", "liczbaWydarzen": 14},
+  {"id": 6, "nazwa": "Książki i bajki", "liczbaWydarzen": 15}
 ]
 ```
 
@@ -137,13 +137,13 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 ```json
 {
   "id": 1,
-  "nazwa": "Historia informatyki",
+  "nazwa": "Komputery i internet",
   "wydarzenia": [
     {
       "id": 1,
-      "nazwa": "Babbage ogłasza maszynę różnicową",
-      "rok": 1822,
-      "ciekawostka": "Pełną, działającą maszynę według jego projektu zbudowano dopiero w XX wieku."
+      "nazwa": "Ukończenie wielkiego komputera ENIAC",
+      "rok": 1945,
+      "ciekawostka": "Ważył około 27 ton i zajmował całe pomieszczenie."
     }
   ]
 }
@@ -159,16 +159,16 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 | Co | Polecenie | Wynik z 22.12.2026 |
 |---|---|---|
-| Jednostkowe domeny | `.\gradlew.bat :domena:test` | 39 z 39 |
+| Jednostkowe domeny | `.\gradlew.bat :domena:test` | 40 z 40 |
 | Jednostkowe aplikacji (ViewModele, repozytorium) | `.\gradlew.bat :app:testDebugUnitTest` | 26 z 26 |
 | Serwis, w tym integracyjne przez HTTP | `.\gradlew.bat :serwis:test` | 6 z 6 |
 | Integracyjne na emulatorze (Room i cała gra) | `.\gradlew.bat :app:connectedDebugAndroidTest` | 10 z 10 |
-| Mutacyjne domeny (Pitest) | `.\gradlew.bat :domena:pitest` | 117 ze 135 mutantów zabitych, 87% |
+| Mutacyjne domeny (Pitest) | `.\gradlew.bat :domena:pitest` | 122 ze 140 mutantów zabitych, 87% |
 | Lint | `.\gradlew.bat :app:lintDebug` | 0 błędów |
 
 Kod powstawał w cyklu TDD: w historii commitów test jest przed kodem, który go spełnia („najpierw test”).
 
-**Pitest:** pokrycie linii to 95% (143 ze 151), a budowanie nie przechodzi poniżej 80% zabitych mutantów. Pominięte są tylko serializery JSON, które generuje kompilator. Pozostałe 18 mutantów to głównie kod, który Kotlin dopisuje sam (domyślne metody interfejsów i wnętrze `count`, `all`, `sortedBy`).
+**Pitest:** pokrycie linii to 95% (148 ze 156), a budowanie nie przechodzi poniżej 80% zabitych mutantów. Pominięte są tylko serializery JSON, które generuje kompilator. Pozostałe 18 mutantów to głównie kod, który Kotlin dopisuje sam (domyślne metody interfejsów i wnętrze `count`, `all`, `sortedBy`).
 
 **Pitest na Windowsie nie znajduje testów, gdy ścieżka do projektu ma polskie znaki.** Wtedy podłącz folder jako dysk i uruchom go stamtąd:
 
