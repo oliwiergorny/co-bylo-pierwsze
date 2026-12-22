@@ -23,6 +23,8 @@ dependencies {
 pitest {
     pitestVersion = "1.25.9"
     targetClasses = setOf("pl.merito.gorny.cobylopierwsze.domena.*")
+    // Serializery generuje kompilator, więc nie ma w nich kodu do sprawdzenia mutacjami.
+    excludedClasses = setOf("*\$\$serializer")
     outputFormats = setOf("HTML", "XML")
     timestampedReports = false
     mutationThreshold = 80

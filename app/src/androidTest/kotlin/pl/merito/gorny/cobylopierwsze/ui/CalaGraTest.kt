@@ -1,9 +1,12 @@
 package pl.merito.gorny.cobylopierwsze.ui
 
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.Locales
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -39,7 +42,12 @@ class CalaGraTest {
             repozytorium.zapiszWydarzenie(id, Wydarzenie(0, "Założenie miasta", -753))
             repozytorium.zapiszWydarzenie(id, Wydarzenie(0, "Lot na Księżyc", 1969))
         }
-        ekran.setContent { Motyw { Nawigacja(repozytorium, Walidator(biezacyRok = 2026)) } }
+        ekran.setContent {
+            // Test ma własną aktywność, a polską odmianę liczebników ustawia MainActivity.
+            DeviceConfigurationOverride(DeviceConfigurationOverride.Locales(LocaleList("pl"))) {
+                Motyw { Nawigacja(repozytorium, Walidator(biezacyRok = 2026)) }
+            }
+        }
     }
 
     @After
