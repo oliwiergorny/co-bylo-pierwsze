@@ -1,4 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nazwa_aplikacji">Co było pierwsze</string>
+
+    <!-- Wspólne -->
+    <string name="wstecz">Wstecz</string>
+    <string name="zapisz">Zapisz</string>
+    <string name="anuluj">Anuluj</string>
+    <plurals name="liczba_wydarzen">
+        <item quantity="one">%d wydarzenie</item>
+        <item quantity="few">%d wydarzenia</item>
+        <item quantity="many">%d wydarzeń</item>
+        <item quantity="other">%d wydarzenia</item>
+    </plurals>
+    <plurals name="liczba_punktow">
+        <item quantity="one">%d punkt</item>
+        <item quantity="few">%d punkty</item>
+        <item quantity="many">%d punktów</item>
+        <item quantity="other">%d punktu</item>
+    </plurals>
+
+    <!-- Start -->
+    <string name="powitanie">Cześć!</string>
+    <string name="w_co_zagramy">W co dziś zagramy?</string>
+    <string name="brak_zestawow">Nie masz jeszcze żadnego zestawu. Stwórz własny albo pobierz gotowy.</string>
+    <string name="stworz_zestaw">Stwórz własny zestaw</string>
+    <string name="pobierz_zestawy">Pobierz zestawy</string>
+    <string name="kosz">Kosz</string>
+
+    <!-- Tryby gry -->
+    <string name="pojedynek">Pojedynek</string>
+    <string name="pojedynek_opis">Co było wcześniej? 10 szybkich pytań</string>
+    <string name="uloz_serie">Ułóż serię</string>
+    <string name="uloz_serie_opis">Ustaw 5 wydarzeń po kolei</string>
+    <string name="wstaw_na_os">Wstaw na oś</string>
+    <string name="wstaw_na_os_opis">Znajdź miejsce na osi czasu</string>
+    <string name="rekord">Rekord: %d</string>
+    <plurals name="brakuje_wydarzen">
+        <item quantity="one">Brakuje %d wydarzenia</item>
+        <item quantity="few">Brakuje %d wydarzeń</item>
+        <item quantity="many">Brakuje %d wydarzeń</item>
+        <item quantity="other">Brakuje %d wydarzenia</item>
+    </plurals>
+    <plurals name="brakuje_z_innego_roku">
+        <item quantity="one">Brakuje %d wydarzenia z innego roku</item>
+        <item quantity="few">Brakuje %d wydarzeń z różnych lat</item>
+        <item quantity="many">Brakuje %d wydarzeń z różnych lat</item>
+        <item quantity="other">Brakuje %d wydarzenia z innego roku</item>
+    </plurals>
+
+    <!-- Szczegóły zestawu -->
+    <string name="wybierz_gre">Wybierz grę</string>
+    <string name="wydarzenia">Wydarzenia</string>
+    <string name="brak_wydarzen">Ten zestaw jest jeszcze pusty. Dodaj pierwsze wydarzenie!</string>
+    <string name="dodaj_wydarzenie">Dodaj wydarzenie</string>
+    <string name="edytuj_zestaw">Zmień nazwę zestawu</string>
+    <string name="przenies_do_kosza">Przenieś do kosza</string>
+    <string name="do_kosza_pytanie">Przenieść zestaw do kosza?</string>
+    <string name="do_kosza_opis">W każdej chwili możesz go przywrócić.</string>
+
+    <!-- Formularze -->
+    <string name="nowy_zestaw">Nowy zestaw</string>
+    <string name="zmien_zestaw">Zmień zestaw</string>
+    <string name="nazwa_zestawu">Nazwa zestawu</string>
+    <string name="nowe_wydarzenie">Nowe wydarzenie</string>
+    <string name="zmien_wydarzenie">Zmień wydarzenie</string>
+    <string name="nazwa_wydarzenia">Nazwa wydarzenia</string>
+    <string name="rok">Rok</string>
+    <string name="rok_podpowiedz">Na przykład 1969</string>
+    <string name="pne">Rok p.n.e.</string>
+    <string name="ciekawostka">Ciekawostka (opcjonalnie)</string>
+    <string name="licznik_znakow">%1$d z %2$d znaków</string>
+    <string name="usun_wydarzenie">Usuń wydarzenie</string>
+    <string name="usun_wydarzenie_pytanie">Usunąć to wydarzenie?</string>
+    <string name="usun_wydarzenie_opis">Tego nie da się cofnąć.</string>
+    <string name="usun">Usuń</string>
+    <string name="blad_nazwa">Nazwa musi mieć od %1$d do %2$d znaków</string>
+    <string name="blad_rok_liczba">Wpisz rok samymi cyframi, np. 1969</string>
+    <string name="blad_rok_zero">Rok 0 nie istnieje. Po 1 p.n.e. był od razu rok 1</string>
+    <string name="blad_rok_za_wczesny">Najwcześniejszy rok to %d p.n.e.</string>
+    <string name="blad_rok_z_przyszlosci">Ten rok jeszcze nie nadszedł</string>
+    <string name="blad_ciekawostka">Ciekawostka może mieć do %d znaków</string>
+
+    <!-- Gra -->
+    <string name="pytanie_z">Pytanie %1$d z %2$d</string>
+    <string name="runda_z">Runda %1$d z %2$d</string>
+    <string name="wydarzenie_z">Wydarzenie %1$d z %2$d</string>
+    <string name="seria_dobrych">Dobre z rzędu: %d</string>
+    <plurals name="zostaly_zycia">
+        <item quantity="one">Zostało %d życie</item>
+        <item quantity="few">Zostały %d życia</item>
+        <item quantity="many">Zostało %d żyć</item>
+        <item quantity="other">Zostało %d życia</item>
+    </plurals>
+    <string name="co_bylo_wczesniej">Co było wcześniej?</string>
+    <string name="uloz_instrukcja">Najwcześniejsze ustaw na górze</string>
+    <string name="przesun_wyzej">Przesuń wyżej: %s</string>
+    <string name="przesun_nizej">Przesuń niżej: %s</string>
+    <string name="sprawdz">Sprawdź</string>
+    <string name="gdzie_pasuje">Gdzie to pasuje?</string>
+    <string name="tutaj">tutaj</string>
+    <string name="wstaw_przed">Wstaw tutaj, przed: %s</string>
+    <string name="wstaw_na_koncu">Wstaw tutaj, na końcu</string>
+    <string name="swietnie">Świetnie! +%d</string>
+    <string name="prawie">Prawie! +%d</string>
+    <string name="nie_tym_razem">Nie tym razem</string>
+    <string name="tak_bylo">Tak to było po kolei:</string>
+    <string name="dalej">Dalej</string>
+    <string name="zobacz_wynik">Zobacz wynik</string>
+    <string name="przerwac_gre">Przerwać grę?</string>
+    <string name="przerwac_gre_opis">Punkty z tej gry się nie zapiszą.</string>
+    <string name="przerwij">Przerwij</string>
+    <string name="gram_dalej">Gram dalej</string>
+
+    <!-- Wynik -->
+    <string name="wynik">Twój wynik</string>
+    <string name="nowy_rekord">Brawo, nowy rekord!</string>
+    <string name="twoj_rekord">Twój rekord: %d. Następnym razem się uda!</string>
+    <string name="poprzednie_gry">Poprzednie gry</string>
+    <string name="pierwsza_gra">To twoja pierwsza gra w tym trybie.</string>
+    <string name="zagraj_jeszcze_raz">Zagraj jeszcze raz</string>
+
+    <!-- Kosz -->
+    <string name="pusty_kosz">Kosz jest pusty. Wszystkie zestawy są na swoim miejscu.</string>
+    <string name="przywroc">Przywróć</string>
+    <string name="usun_na_stale">Usuń na stałe</string>
+    <string name="usun_na_stale_pytanie">Usunąć „%s” na stałe?</string>
+    <string name="usun_na_stale_opis">Znikną też wszystkie wydarzenia i wyniki z tego zestawu. Tego nie da się cofnąć.</string>
 </resources>

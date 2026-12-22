@@ -31,7 +31,7 @@ class ZestawyViewModelTest : ViewModelTest() {
     @Test
     fun `usuniety zestaw znika ze startu i pojawia sie w koszu`() = runTest {
         val id = dodajZestaw(1957)
-        SzczegolyViewModel(repozytorium, id).przeniesDoKosza()
+        SzczegolyViewModel(repozytorium, id).przeniesDoKosza {}
         assertTrue(StartViewModel(repozytorium).zestawy.wczytany().isEmpty())
 
         val kosz = KoszViewModel(repozytorium)

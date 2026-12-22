@@ -34,7 +34,10 @@ class SzczegolyViewModel(
         },
     )
 
-    fun przeniesDoKosza() {
-        viewModelScope.launch { repozytorium.przeniesDoKosza(zestawId) }
+    fun przeniesDoKosza(poPrzeniesieniu: () -> Unit) {
+        viewModelScope.launch {
+            repozytorium.przeniesDoKosza(zestawId)
+            poPrzeniesieniu()
+        }
     }
 }

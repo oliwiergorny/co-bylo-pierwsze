@@ -1,0 +1,51 @@
+<!-- Uśmiechnięty zegar-budzik, maskotka aplikacji -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#FAC775"
+        android:pathData="M15,28a16,16 0,1 0,32 0a16,16 0,1 0,-32 0z" />
+    <path
+        android:fillColor="#FAC775"
+        android:pathData="M73,28a16,16 0,1 0,32 0a16,16 0,1 0,-32 0z" />
+    <path
+        android:pathData="M60,10V20"
+        android:strokeWidth="7"
+        android:strokeColor="#042C53"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M37,99L28,111M83,99L92,111"
+        android:strokeWidth="7"
+        android:strokeColor="#042C53"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#185FA5"
+        android:pathData="M15,64a45,45 0,1 0,90 0a45,45 0,1 0,-90 0z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,64a36,36 0,1 0,72 0a36,36 0,1 0,-72 0z" />
+    <path
+        android:pathData="M60,33V38M91,64H86M60,95V90M29,64H34"
+        android:strokeWidth="3"
+        android:strokeColor="#9CC3E6"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#042C53"
+        android:pathData="M42.5,58a4.5,4.5 0,1 0,9.0 0a4.5,4.5 0,1 0,-9.0 0z" />
+    <path
+        android:fillColor="#042C53"
+        android:pathData="M68.5,58a4.5,4.5 0,1 0,9.0 0a4.5,4.5 0,1 0,-9.0 0z" />
+    <path
+        android:fillColor="#F5C4B3"
+        android:pathData="M36,71a5,5 0,1 0,10 0a5,5 0,1 0,-10 0z" />
+    <path
+        android:fillColor="#F5C4B3"
+        android:pathData="M74,71a5,5 0,1 0,10 0a5,5 0,1 0,-10 0z" />
+    <path
+        android:pathData="M49,72Q60,84 71,72"
+        android:strokeWidth="4"
+        android:strokeColor="#042C53"
+        android:strokeLineCap="round" />
+</vector>
