@@ -1,0 +1,70 @@
+package pl.merito.gorny.cobylopierwsze.ui
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.room.Room
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import pl.merito.gorny.cobylopierwsze.dane.Baza
+import pl.merito.gorny.cobylopierwsze.dane.Repozytorium
+import pl.merito.gorny.cobylopierwsze.domena.Walidator
+import pl.merito.gorny.cobylopierwsze.domena.Wydarzenie
+import pl.merito.gorny.cobylopierwsze.ui.motyw.Motyw
+import pl.merito.gorny.cobylopierwsze.ui.nawigacja.Nawigacja
+
+/** Od ekranu startowego, przez 10 pytań Pojedynku, do ekranu wyniku. */
+@RunWith(AndroidJUnit4::class)
+class CalaGraTest {
+    @get:Rule
+    val ekran = createComposeRule()
+
+    private lateinit var baza: Baza
+
+    @Before
+    fun uruchomAplikacje() {
+        val kontekst = InstrumentationRegistry.getInstrumentation().targetContext
+        baza = Room.inMemoryDatabaseBuilder(kontekst, Baza::class.java).build()
+        val repozytorium = Repozytorium(baza.zestawDao(), baza.wydarzenieDao(), baza.wynikDao())
+        runBlocking {
+            val id = repozytorium.zapiszZestaw(0, "Dwa wydarzenia")
+            repozytorium.zapiszWydarzenie(id, Wydarzenie(0, "Założenie miasta", -753))
+            repozytorium.zapiszWydarzenie(id, Wydarzenie(0, "Lot na Księżyc", 1969))
+        }
+        ekran.setContent { Motyw { Nawigacja(repozytorium, Walidator(biezacyRok = 2026)) } }
+    }
+
+    @After
+    fun zamknijBaze() = baza.close()
+
+    @Test
+    fun bezblednaGraKonczySieEkranemWynikuZRekordem() {
+        kliknij("Dwa wydarzenia")
+        kliknij("Pojedynek")
+        repeat(10) { numer ->
+            kliknij("Założenie miasta")
+            poczekajNa("753 p.n.e.")
+            kliknij(if (numer < 9) "Dalej" else "Zobacz wynik")
+        }
+        poczekajNa("170 punktów")
+        ekran.onNodeWithText("Brawo, nowy rekord!").assertIsDisplayed()
+        ekran.onNodeWithText("Zagraj jeszcze raz").assertIsDisplayed()
+    }
+
+    private fun kliknij(tekst: String) {
+        poczekajNa(tekst)
+        ekran.onNodeWithText(tekst).performClick()
+        ekran.waitForIdle()
+    }
+
+    private fun poczekajNa(tekst: String) = ekran.waitUntil(timeoutMillis = 5_000) {
+        runCatching { ekran.onNodeWithText(tekst).assertIsDisplayed() }.isSuccess
+    }
+}
