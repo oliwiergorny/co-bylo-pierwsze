@@ -205,7 +205,7 @@ Wersje są w [libs.versions.toml](gradle/libs.versions.toml).
 | MVVM („MVVC”) | Pakiety `ui/*` (ekran i ViewModel) oraz [Repozytorium.kt](app/src/main/kotlin/pl/merito/gorny/cobylopierwsze/dane/Repozytorium.kt) |
 | Clean Code, No Dead Code | Krótkie funkcje, nazwy po polsku, zero błędów lint, brak nieużywanych zasobów i importów |
 | Relacyjna baza danych | Trzy tabele z kluczami obcymi: [Encje.kt](app/src/main/kotlin/pl/merito/gorny/cobylopierwsze/dane/Encje.kt) |
-| SOLID | Jedna odpowiedzialność: `Walidator`, `Repozytorium`. Otwarte na rozszerzenia: nowy tryb to nowa klasa i wpis w `RodzajTrybu`. Podstawianie: `GraViewModel` zna tylko `TrybGry`. Małe interfejsy: `Losujacy`, `Punktowany`. Odwrócenie zależności: `Repozytorium` dostaje interfejsy DAO i `ZestawyApi`, a testy podstawiają swoje. |
+| SOLID | Jedna odpowiedzialność: `Walidator`, `Repozytorium`. Otwarte na rozszerzenia: nowy tryb to nowa klasa, wpis w `RodzajTrybu` i wygląd ekranu, a `GraViewModel` zostaje bez zmian. Podstawianie: `GraViewModel` zna tylko `TrybGry`. Małe interfejsy: `Losujacy`, `Punktowany`. Odwrócenie zależności: `Repozytorium` dostaje interfejsy DAO i `ZestawyApi`, a testy podstawiają swoje. |
 | DRY | Wspólne `TrybGry`, `Punktowany`, [Elementy.kt](app/src/main/kotlin/pl/merito/gorny/cobylopierwsze/ui/wspolne/Elementy.kt), modele z `domena` używane w aplikacji i w serwisie |
 | KISS | Bez Hilta i bez osobnych klas dla każdej warstwy. Repozytorium tworzy jedna klasa: `CoByloPierwszeApp`. |
 | Polimorfizm | `GraViewModel` wywołuje `gra.odpowiedz()` tak samo dla każdego trybu |
