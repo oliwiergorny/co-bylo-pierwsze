@@ -4,12 +4,13 @@ import kotlin.random.Random
 
 /** Kolejne wydarzenia trzeba wstawić we właściwe miejsce na osi. Trzeci błąd kończy grę. */
 class WstawNaOs(
-    private val wydarzenia: List<Wydarzenie>,
+    wydarzenia: List<Wydarzenie>,
     override val los: Random,
-) : TrybGry(liczbaRund = wydarzenia.size - 1), Losujacy, Punktowany {
+) : TrybGry(liczbaRund = minOf(wydarzenia.size - 1, ZasadyPunktacji.RUNDY_NA_OSI)), Losujacy, Punktowany {
 
-    private var os = wylosuj(wydarzenia, 1)
-    private var nowe = wylosujNowe()
+    private val talia = wylosujOdlegle(wydarzenia, minOf(wydarzenia.size, ZasadyPunktacji.RUNDY_NA_OSI + 1))
+    private var os = talia.take(1)
+    private var nowe = nastepne()
     private var zycia = ZasadyPunktacji.ZYCIA
 
     override val ostatniaRunda: Boolean
@@ -25,8 +26,8 @@ class WstawNaOs(
     }
 
     override fun wylosujRunde() {
-        nowe = wylosujNowe()
+        nowe = nastepne()
     }
 
-    private fun wylosujNowe() = wylosuj(wydarzenia - os.toSet(), 1)
+    private fun nastepne() = (talia - os.toSet()).take(1)
 }

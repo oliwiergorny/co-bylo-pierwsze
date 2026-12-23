@@ -4,6 +4,7 @@ object ZasadyPunktacji {
     const val PYTANIA_W_POJEDYNKU = 10
     const val RUNDY_SERII = 3
     const val WYDARZENIA_W_SERII = 5
+    const val RUNDY_NA_OSI = 10
     const val ZYCIA = 3
     const val PUNKTY_ZA_TRAFIENIE = 10
 

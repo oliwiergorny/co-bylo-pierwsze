@@ -8,7 +8,7 @@ class UlozSerie(
     override val los: Random,
 ) : TrybGry(ZasadyPunktacji.RUNDY_SERII), Losujacy, Punktowany {
 
-    private var seria = wylosuj(wydarzenia, ZasadyPunktacji.WYDARZENIA_W_SERII)
+    private var seria = wylosujOdlegle(wydarzenia, ZasadyPunktacji.WYDARZENIA_W_SERII)
     private var uzyte = seria
 
     override fun opiszRunde(numer: Int, liczbaRund: Int) = Runda(numer, liczbaRund, seria)
@@ -17,7 +17,12 @@ class UlozSerie(
         Ocena(czyPoKolei(kolejnosc), dobrePary(kolejnosc), seria.sortedBy { it.rok })
 
     override fun wylosujRunde() {
-        seria = wylosuj(wydarzenia, ZasadyPunktacji.WYDARZENIA_W_SERII, uzyte)
+        val nieuzyte = wydarzenia - uzyte.toSet()
+        seria = if (nieuzyte.size >= ZasadyPunktacji.WYDARZENIA_W_SERII) {
+            wylosujOdlegle(nieuzyte, ZasadyPunktacji.WYDARZENIA_W_SERII)
+        } else {
+            wylosuj(wydarzenia, ZasadyPunktacji.WYDARZENIA_W_SERII, uzyte)
+        }
         uzyte = uzyte + seria
     }
 }
