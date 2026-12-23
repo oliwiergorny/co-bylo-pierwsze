@@ -1,5 +1,6 @@
 package pl.merito.gorny.cobylopierwsze.serwis
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -10,11 +11,10 @@ class KatalogZestawowTest {
     private val walidator = Walidator(biezacyRok = 2026)
 
     @Test
-    fun `kazdy zestaw ma od 12 do 15 wydarzen oddalonych o co najmniej 3 lata`() {
+    fun `kazdy zestaw ma co najmniej 30 wydarzen, kazde z innego roku`() {
         KatalogZestawow.zestawy.forEach { zestaw ->
-            assertTrue(zestaw.nazwa, zestaw.wydarzenia.size in 12..15)
-            val lata = zestaw.wydarzenia.map { it.rok }.sorted()
-            assertTrue(zestaw.nazwa, lata.zipWithNext().all { (a, b) -> b - a >= 3 })
+            assertTrue(zestaw.nazwa, zestaw.wydarzenia.size >= 30)
+            assertEquals(zestaw.nazwa, zestaw.wydarzenia.size, zestaw.wydarzenia.distinctBy { it.rok }.size)
         }
     }
 

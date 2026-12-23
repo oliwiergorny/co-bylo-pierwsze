@@ -16,10 +16,10 @@ class ZestawyStartoweTest {
     }
 
     @Test
-    fun `kazdy zestaw ma od 12 do 15 wydarzen oddalonych o co najmniej 3 lata`() {
+    fun `kazdy zestaw ma co najmniej 30 wydarzen, kazde z innego roku`() {
         zestawy.forEach { (nazwa, wydarzenia) ->
-            assertTrue(nazwa, wydarzenia.size in 12..15)
-            assertTrue(nazwa, wydarzenia.map { it.rok }.sorted().zipWithNext().all { (a, b) -> b - a >= 3 })
+            assertTrue(nazwa, wydarzenia.size >= 30)
+            assertEquals(nazwa, wydarzenia.size, wydarzenia.distinctBy { it.rok }.size)
         }
     }
 

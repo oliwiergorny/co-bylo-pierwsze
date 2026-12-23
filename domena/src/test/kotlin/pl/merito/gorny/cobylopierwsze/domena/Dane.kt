@@ -6,4 +6,7 @@ fun zLat(vararg lata: Int): List<Wydarzenie> =
 
 fun poKolei(wydarzenia: List<Wydarzenie>) = wydarzenia.sortedBy { it.rok }
 
+fun najmniejszyOdstep(wydarzenia: List<Wydarzenie>) =
+    poKolei(wydarzenia).zipWithNext { a, b -> b.rok - a.rok }.min()
+
 fun naOdwrot(wydarzenia: List<Wydarzenie>) = wydarzenia.sortedByDescending { it.rok }

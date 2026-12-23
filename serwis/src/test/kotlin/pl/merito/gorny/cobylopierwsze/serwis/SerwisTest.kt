@@ -36,7 +36,7 @@ class SerwisTest {
             ),
             zestawy.map { it.nazwa },
         )
-        assertTrue(zestawy.all { it.liczbaWydarzen in 12..15 })
+        assertTrue(zestawy.all { it.liczbaWydarzen >= 30 })
     }
 
     @Test

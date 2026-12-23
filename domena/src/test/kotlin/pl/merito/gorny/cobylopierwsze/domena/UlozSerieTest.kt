@@ -59,6 +59,25 @@ class UlozSerieTest {
     }
 
     @Test
+    fun `w duzym zestawie wydarzenia w serii dzieli co najmniej 10 lat`() {
+        repeat(20) { ziarno ->
+            val gra = gra(zLat(*IntArray(60) { 1000 + it * 5 }), ziarno)
+            repeat(3) {
+                assertTrue(najmniejszyOdstep(gra.runda.wydarzenia) >= 10)
+                gra.nastepnaRunda()
+            }
+        }
+    }
+
+    @Test
+    fun `gdy lata sa blisko siebie, w serii nie ma dwoch sasiednich lat`() {
+        repeat(20) { ziarno ->
+            val seria = gra(zLat(2000, 2001, 2004, 2008, 2012, 2016), ziarno).runda.wydarzenia
+            assertTrue(najmniejszyOdstep(seria) >= 3)
+        }
+    }
+
+    @Test
     fun `w zestawie z 15 wydarzeniami nic sie nie powtarza`() {
         repeat(20) { ziarno ->
             val gra = gra(zLat(*IntArray(15) { 1900 + it }), ziarno)

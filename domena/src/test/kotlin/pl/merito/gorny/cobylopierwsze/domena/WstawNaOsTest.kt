@@ -50,6 +50,32 @@ class WstawNaOsTest {
     }
 
     @Test
+    fun `w duzym zestawie gra ma 10 rund`() {
+        val gra = gra(zLat(*IntArray(30) { 1900 + it }))
+        assertEquals(10, gra.runda.liczbaRund)
+        repeat(9) {
+            gra.dobrze()
+            assertFalse(gra.ostatniaRunda)
+            gra.nastepnaRunda()
+        }
+        gra.dobrze()
+        assertTrue(gra.ostatniaRunda)
+        assertEquals(11, gra.runda.os.size)
+    }
+
+    @Test
+    fun `w duzym zestawie wydarzenia na osi dzieli co najmniej 10 lat`() {
+        repeat(20) { ziarno ->
+            val gra = gra(zLat(*IntArray(60) { 1000 + it * 5 }), ziarno)
+            repeat(10) {
+                gra.dobrze()
+                gra.nastepnaRunda()
+            }
+            assertTrue(najmniejszyOdstep(gra.runda.os) >= 10)
+        }
+    }
+
+    @Test
     fun `po bledzie wydarzenie trafia na wlasciwe miejsce`() {
         val gra = gra()
         val nowe = gra.runda.wydarzenia.single()
