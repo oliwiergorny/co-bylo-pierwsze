@@ -10,12 +10,12 @@ interface Losujacy {
     val los: Random
 
     /** Losuje [ile] różnych wydarzeń. Najpierw bierze te, które najrzadziej są na liście [uzyte]. */
-    fun wylosuj(pula: List<Wydarzenie>, ile: Int, uzyte: List<Wydarzenie> = emptyList()): List<Wydarzenie> =
+    fun wylosuj(pula: List<Wydarzenie>, ile: Int, uzyte: List<Wydarzenie>): List<Wydarzenie> =
         pula.shuffled(los)
             .sortedBy { wydarzenie -> uzyte.count { it == wydarzenie } }
             .take(ile)
 
-    /** Jak [wylosuj], ale lata dzieli [WYGODNY_ODSTEP_LAT], a gdy się tak nie da, trochę mniej. */
+    /** Losuje [ile] różnych wydarzeń. Stara się, żeby lata dzieliło [WYGODNY_ODSTEP_LAT], ale może być mniej. */
     fun wylosujOdlegle(pula: List<Wydarzenie>, ile: Int): List<Wydarzenie> {
         val potasowane = pula.shuffled(los)
         return (WYGODNY_ODSTEP_LAT downTo 0).firstNotNullOf { odstep ->

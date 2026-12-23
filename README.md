@@ -25,10 +25,10 @@ Projekt zaliczeniowy z przedmiotu „Programowanie urządzeń mobilnych”. Auto
 | Tryb | Na czym polega | Punkty | Czego potrzebuje |
 |---|---|---|---|
 | Pojedynek | 10 pytań: które z dwóch wydarzeń było wcześniej. Jeśli zestaw na to pozwala, dzieli je co najmniej 20 lat, a pytania się nie powtarzają. | 10 za dobrą odpowiedź i 2 więcej za każdą poprzednią z rzędu, najwyżej 20 | 2 wydarzenia z różnych lat |
-| Ułóż serię | 3 rundy po 5 wydarzeń do ustawienia po kolei. Jeśli zestaw na to pozwala, daty dzieli co najmniej 10 lat. | 1 za każdą dobrze ustawioną parę, najwyżej 10 w rundzie | 5 wydarzeń |
-| Wstaw na oś | Kolejne wydarzenia trafiają na oś czasu, najwyżej 10 w jednej grze. Daty też są możliwie daleko od siebie. | 10 za trafienie, trzeci błąd kończy grę | 5 wydarzeń |
+| Ułóż serię | 3 rundy po 5 wydarzeń do ustawienia po kolei. Gra stara się, żeby daty dzieliło około 10 lat. | 1 za każdą dobrze ustawioną parę, najwyżej 10 w rundzie | 5 wydarzeń |
+| Wstaw na oś | Kolejne wydarzenia trafiają na oś czasu, najwyżej 10 w jednej grze. Gra stara się, żeby daty dzieliło około 10 lat. | 10 za trafienie, trzeci błąd kończy grę | 5 wydarzeń |
 
-Wydarzenia z tego samego roku pasują w każdej kolejności.
+Wydarzenia z tego samego roku pasują w każdej kolejności. W małych zestawach i tam, gdzie są same nowe daty, odstępy bywają mniejsze.
 
 ## Budowa
 
@@ -80,7 +80,7 @@ Gra jest dla każdego, także dla kogoś, kto nie zna dat. Dlatego w zestawach s
 - **od razu w aplikacji:** Na rozgrzewkę, Wynalazki, Film i muzyka, Sport
 - **do pobrania z serwisu:** Komputery i internet, Historia Polski, Gry komputerowe, Historia świata, Słynne budowle, Książki i bajki
 
-Zestawy startowe trafiają do bazy tylko przy jej tworzeniu, czyli przy pierwszym uruchomieniu. Po aktualizacji ze starszej wersji nowe pojawią się dopiero po ponownej instalacji. Źródła wszystkich dat: [docs/zrodla-dat.md](docs/zrodla-dat.md).
+Zestawy startowe trafiają do bazy tylko przy jej tworzeniu, czyli przy pierwszym uruchomieniu. Po aktualizacji ze starszej wersji nowe pojawią się dopiero po ponownej instalacji, która usuwa też własne zestawy i wyniki. Bez niej zostaje też stary rekord w „Wstaw na oś”, którego może nie dać się pobić, bo gra ma teraz najwyżej 10 rund. Źródła wszystkich dat: [docs/zrodla-dat.md](docs/zrodla-dat.md).
 
 ## Uruchomienie
 
@@ -159,7 +159,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 | Co | Polecenie | Wynik z 23.12.2026 |
 |---|---|---|
-| Jednostkowe domeny | `.\gradlew.bat :domena:test` | 45 z 45 |
+| Jednostkowe domeny | `.\gradlew.bat :domena:test` | 46 z 46 |
 | Jednostkowe aplikacji (ViewModele, repozytorium) | `.\gradlew.bat :app:testDebugUnitTest` | 26 z 26 |
 | Serwis, w tym integracyjne przez HTTP | `.\gradlew.bat :serwis:test` | 6 z 6 |
 | Integracyjne na emulatorze (Room i cała gra) | `.\gradlew.bat :app:connectedDebugAndroidTest` | 10 z 10 |
