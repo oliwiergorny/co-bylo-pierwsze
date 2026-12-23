@@ -82,6 +82,8 @@ Gra jest dla każdego, także dla kogoś, kto nie zna dat. Dlatego w zestawach s
 
 Zestawy startowe trafiają do bazy tylko przy jej tworzeniu, czyli przy pierwszym uruchomieniu. Po aktualizacji ze starszej wersji nowe pojawią się dopiero po ponownej instalacji, która usuwa też własne zestawy i wyniki. Bez niej zostaje też stary rekord w „Wstaw na oś”, którego może nie dać się pobić, bo gra ma teraz najwyżej 10 rund. Źródła wszystkich dat: [docs/zrodla-dat.md](docs/zrodla-dat.md).
 
+Aplikacja rozpoznaje pobrany zestaw po nazwie. Dlatego własny zestaw o takiej samej nazwie trzeba przemianować, żeby pobrać gotowy. Zestaw z kosza można pobrać drugi raz, a po przywróceniu będą dwa takie same.
+
 ## Uruchomienie
 
 Potrzebne: Android Studio z SDK 36 i emulator z Androidem 8.0 (API 26) lub nowszym.
@@ -162,7 +164,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 | Jednostkowe domeny | `.\gradlew.bat :domena:test` | 46 z 46 |
 | Jednostkowe aplikacji (ViewModele, repozytorium) | `.\gradlew.bat :app:testDebugUnitTest` | 26 z 26 |
 | Serwis, w tym integracyjne przez HTTP | `.\gradlew.bat :serwis:test` | 6 z 6 |
-| Integracyjne na emulatorze (Room i cała gra) | `.\gradlew.bat :app:connectedDebugAndroidTest` | 10 z 10 |
+| Integracyjne na emulatorze (Room i cała gra) | `.\gradlew.bat :app:connectedDebugAndroidTest` | 13 z 13 |
 | Mutacyjne domeny (Pitest) | `.\gradlew.bat :domena:pitest` | 137 ze 160 mutantów zabitych, 86% |
 | Lint | `.\gradlew.bat :app:lintDebug` | 0 błędów |
 

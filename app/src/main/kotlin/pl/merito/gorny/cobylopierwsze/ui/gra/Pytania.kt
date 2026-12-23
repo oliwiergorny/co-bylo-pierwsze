@@ -21,6 +21,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -87,7 +88,10 @@ private fun PrzyciskWydarzenia(nazwa: String, onClick: () -> Unit, modifier: Mod
 
 @Composable
 fun PytanieSerii(runda: Runda, onOdpowiedz: (List<Wydarzenie>) -> Unit) {
-    var kolejnoscId by rememberSaveable { mutableStateOf(runda.wydarzenia.map { it.id }) }
+    // Po powrocie z tła gra losuje nowe wydarzenia, a kolejność zapisana dla starych już do nich nie pasuje.
+    var kolejnoscId by key(runda.wydarzenia) {
+        rememberSaveable { mutableStateOf(runda.wydarzenia.map { it.id }) }
+    }
     val kolejnosc = kolejnoscId.map { id -> runda.wydarzenia.first { it.id == id } }
     fun zamien(a: Int, b: Int) {
         kolejnoscId = kolejnoscId.toMutableList().apply { add(b, removeAt(a)) }

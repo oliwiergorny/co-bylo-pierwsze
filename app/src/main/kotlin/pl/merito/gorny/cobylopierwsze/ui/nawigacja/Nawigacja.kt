@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -35,7 +36,6 @@ private const val CZAS_PRZEJSCIA_MS = 250
 @Composable
 fun Nawigacja(repozytorium: Repozytorium, walidator: Walidator) {
     val nawigator = rememberNavController()
-    val wstecz: () -> Unit = { nawigator.navigateUp() }
 
     NavHost(
         navController = nawigator,
@@ -56,7 +56,7 @@ fun Nawigacja(repozytorium: Repozytorium, walidator: Walidator) {
             val zestawId = wpis.toRoute<Szczegoly>().zestawId
             SzczegolyEkran(
                 viewModel = viewModel { SzczegolyViewModel(repozytorium, zestawId) },
-                onWstecz = wstecz,
+                onWstecz = { nawigator.wrocZ(wpis) },
                 onGra = { nawigator.idzDo(Gra(zestawId, it)) },
                 onEdytujZestaw = { nawigator.idzDo(FormularzZestawu(zestawId)) },
                 onWydarzenie = { nawigator.idzDo(FormularzWydarzenia(zestawId, it)) },
@@ -68,7 +68,7 @@ fun Nawigacja(repozytorium: Repozytorium, walidator: Walidator) {
             FormularzZestawuEkran(
                 viewModel = viewModel { FormularzZestawuViewModel(repozytorium, zestawId) },
                 walidator = walidator,
-                onWstecz = wstecz,
+                onWstecz = { nawigator.wrocZ(wpis) },
                 onZapisano = { nawigator.zastapEkran(Szczegoly(it)) },
             )
         }
@@ -79,7 +79,7 @@ fun Nawigacja(repozytorium: Repozytorium, walidator: Walidator) {
                     FormularzWydarzeniaViewModel(repozytorium, trasa.zestawId, trasa.wydarzenieId)
                 },
                 walidator = walidator,
-                onWstecz = wstecz,
+                onWstecz = { nawigator.wrocZ(wpis) },
             )
         }
         composable<Gra> { wpis ->
@@ -87,7 +87,7 @@ fun Nawigacja(repozytorium: Repozytorium, walidator: Walidator) {
             GraEkran(
                 viewModel = viewModel { GraViewModel(repozytorium, trasa.zestawId, trasa.tryb) },
                 rodzaj = trasa.tryb,
-                onWyjscie = wstecz,
+                onWyjscie = { nawigator.wrocZ(wpis) },
                 onKoniec = { nawigator.zastapEkran(Wynik(trasa.zestawId, trasa.tryb, it)) },
             )
         }
@@ -97,21 +97,29 @@ fun Nawigacja(repozytorium: Repozytorium, walidator: Walidator) {
                 viewModel = viewModel {
                     WynikViewModel(repozytorium, trasa.zestawId, trasa.tryb, trasa.wynikId)
                 },
-                onWstecz = wstecz,
+                onWstecz = { nawigator.wrocZ(wpis) },
                 onJeszczeRaz = { nawigator.zastapEkran(Gra(trasa.zestawId, trasa.tryb)) },
             )
         }
-        composable<Kosz> {
-            KoszEkran(viewModel = viewModel { KoszViewModel(repozytorium) }, onWstecz = wstecz)
+        composable<Kosz> { wpis ->
+            KoszEkran(viewModel = viewModel { KoszViewModel(repozytorium) }, onWstecz = { nawigator.wrocZ(wpis) })
         }
-        composable<Pobieranie> {
-            PobieranieEkran(viewModel = viewModel { PobieranieViewModel(repozytorium) }, onWstecz = wstecz)
+        composable<Pobieranie> { wpis ->
+            PobieranieEkran(
+                viewModel = viewModel { PobieranieViewModel(repozytorium) },
+                onWstecz = { nawigator.wrocZ(wpis) },
+            )
         }
     }
 }
 
 /** Dwa szybkie dotknięcia nie otwierają tego samego ekranu dwa razy. */
 private fun NavHostController.idzDo(trasa: Any) = navigate(trasa) { launchSingleTop = true }
+
+/** Cofa tylko ekran, który jest na wierzchu, więc dwa szybkie dotknięcia nie cofają o dwa ekrany. */
+private fun NavHostController.wrocZ(wpis: NavBackStackEntry) {
+    if (currentBackStackEntry == wpis) navigateUp()
+}
 
 /** Obecny ekran znika ze stosu, więc Wstecz do niego nie wraca. */
 private fun NavHostController.zastapEkran(trasa: Any) = navigate(trasa) {
