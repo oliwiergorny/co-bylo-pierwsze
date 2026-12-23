@@ -3,9 +3,12 @@ package pl.merito.gorny.cobylopierwsze.ui
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.Locales
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -24,7 +27,7 @@ import pl.merito.gorny.cobylopierwsze.domena.Wydarzenie
 import pl.merito.gorny.cobylopierwsze.ui.motyw.Motyw
 import pl.merito.gorny.cobylopierwsze.ui.nawigacja.Nawigacja
 
-/** Od ekranu startowego, przez 10 pytań Pojedynku, do ekranu wyniku. */
+/** Prawdziwa nawigacja między ekranami, z bazą w pamięci. */
 @RunWith(AndroidJUnit4::class)
 class CalaGraTest {
     @get:Rule
@@ -65,6 +68,16 @@ class CalaGraTest {
         poczekajNa("170 punktów")
         ekran.onNodeWithText("Brawo, nowy rekord!").assertIsDisplayed()
         ekran.onNodeWithText("Zagraj jeszcze raz").assertIsDisplayed()
+    }
+
+    @Test
+    fun dwaSzybkieDotknieciaStrzalkiCofajaTylkoOJedenEkran() {
+        kliknij("Dwa wydarzenia")
+        kliknij("Dodaj wydarzenie")
+        poczekajNa("Nowe wydarzenie")
+        ekran.onNodeWithContentDescription("Wstecz").performTouchInput { doubleClick() }
+        poczekajNa("Wybierz grę")
+        ekran.onNodeWithText("W co dziś zagramy?").assertDoesNotExist()
     }
 
     private fun kliknij(tekst: String) {
