@@ -85,4 +85,13 @@ class UlozSerieTest {
             assertEquals(15, pokazane.distinct().size)
         }
     }
+
+    @Test
+    fun `w malym zestawie gra pokazuje wszystkie wydarzenia, zanim cos powtorzy`() {
+        repeat(20) { ziarno ->
+            val gra = gra(zLat(*IntArray(12) { 1900 + it }), ziarno)
+            val pokazane = List(3) { gra.runda.wydarzenia.also { gra.nastepnaRunda() } }.flatten()
+            assertEquals(12, pokazane.distinct().size)
+        }
+    }
 }
