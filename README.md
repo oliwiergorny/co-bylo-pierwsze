@@ -198,7 +198,7 @@ Wersje są w [libs.versions.toml](gradle/libs.versions.toml).
 | Wymaganie | Gdzie |
 |---|---|
 | Kotlin | Cały kod, bez plików Java |
-| Git i GitHub | To repozytorium, commity po każdym etapie, tag `v1.3` |
+| Git i GitHub | To repozytorium, commity po każdym etapie, tag `v1.4` |
 | Singleton | `Baza.pobierz` w [Baza.kt](app/src/main/kotlin/pl/merito/gorny/cobylopierwsze/dane/Baza.kt), `object ZasadyPunktacji`, `object KatalogZestawow` |
 | MVVM („MVVC”) | Pakiety `ui/*` (ekran i ViewModel) oraz [Repozytorium.kt](app/src/main/kotlin/pl/merito/gorny/cobylopierwsze/dane/Repozytorium.kt) |
 | Clean Code, No Dead Code | Krótkie funkcje, nazwy po polsku, zero błędów lint, brak nieużywanych zasobów i importów |
