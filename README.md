@@ -25,8 +25,8 @@ Projekt zaliczeniowy z przedmiotu „Programowanie urządzeń mobilnych”. Auto
 | Tryb | Na czym polega | Punkty | Czego potrzebuje |
 |---|---|---|---|
 | Pojedynek | 10 pytań: które z dwóch wydarzeń było wcześniej. Jeśli zestaw na to pozwala, dzieli je co najmniej 20 lat, a pytania się nie powtarzają. | 10 za dobrą odpowiedź i 2 więcej za każdą poprzednią z rzędu, najwyżej 20 | 2 wydarzenia z różnych lat |
-| Ułóż serię | 3 rundy po 5 wydarzeń do ustawienia po kolei | 1 za każdą dobrze ustawioną parę, najwyżej 10 w rundzie | 5 wydarzeń |
-| Wstaw na oś | Kolejne wydarzenia trafiają na oś czasu | 10 za trafienie, trzeci błąd kończy grę | 5 wydarzeń |
+| Ułóż serię | 3 rundy po 5 wydarzeń do ustawienia po kolei. Jeśli zestaw na to pozwala, daty dzieli co najmniej 10 lat. | 1 za każdą dobrze ustawioną parę, najwyżej 10 w rundzie | 5 wydarzeń |
+| Wstaw na oś | Kolejne wydarzenia trafiają na oś czasu, najwyżej 10 w jednej grze. Daty też są możliwie daleko od siebie. | 10 za trafienie, trzeci błąd kończy grę | 5 wydarzeń |
 
 Wydarzenia z tego samego roku pasują w każdej kolejności.
 
@@ -75,7 +75,7 @@ Po skończonej grze ekran gry znika ze stosu, więc „Wstecz” na ekranie wyni
 
 ### Zestawy wydarzeń
 
-Gra jest dla każdego, także dla kogoś, kto nie zna dat. Dlatego w zestawach są tylko znane wydarzenia, a pierwszy zestaw to mieszanka tych najbardziej znanych. Jest 10 zestawów po 12–15 wydarzeń, każde z rokiem i ciekawostką:
+Gra jest dla każdego, także dla kogoś, kto nie zna dat. Dlatego w zestawach są tylko znane wydarzenia, a pierwszy zestaw to mieszanka tych najbardziej znanych. Jest 10 zestawów po 31–34 wydarzenia, każde z rokiem i ciekawostką:
 
 - **od razu w aplikacji:** Na rozgrzewkę, Wynalazki, Film i muzyka, Sport
 - **do pobrania z serwisu:** Komputery i internet, Historia Polski, Gry komputerowe, Historia świata, Słynne budowle, Książki i bajki
@@ -123,12 +123,12 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 ```json
 [
-  {"id": 1, "nazwa": "Komputery i internet", "liczbaWydarzen": 13},
-  {"id": 2, "nazwa": "Historia Polski", "liczbaWydarzen": 15},
-  {"id": 3, "nazwa": "Gry komputerowe", "liczbaWydarzen": 12},
-  {"id": 4, "nazwa": "Historia świata", "liczbaWydarzen": 15},
-  {"id": 5, "nazwa": "Słynne budowle", "liczbaWydarzen": 14},
-  {"id": 6, "nazwa": "Książki i bajki", "liczbaWydarzen": 15}
+  {"id": 1, "nazwa": "Komputery i internet", "liczbaWydarzen": 32},
+  {"id": 2, "nazwa": "Historia Polski", "liczbaWydarzen": 32},
+  {"id": 3, "nazwa": "Gry komputerowe", "liczbaWydarzen": 31},
+  {"id": 4, "nazwa": "Historia świata", "liczbaWydarzen": 33},
+  {"id": 5, "nazwa": "Słynne budowle", "liczbaWydarzen": 32},
+  {"id": 6, "nazwa": "Książki i bajki", "liczbaWydarzen": 34}
 ]
 ```
 
@@ -159,16 +159,16 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 | Co | Polecenie | Wynik z 23.12.2026 |
 |---|---|---|
-| Jednostkowe domeny | `.\gradlew.bat :domena:test` | 41 z 41 |
+| Jednostkowe domeny | `.\gradlew.bat :domena:test` | 45 z 45 |
 | Jednostkowe aplikacji (ViewModele, repozytorium) | `.\gradlew.bat :app:testDebugUnitTest` | 26 z 26 |
 | Serwis, w tym integracyjne przez HTTP | `.\gradlew.bat :serwis:test` | 6 z 6 |
 | Integracyjne na emulatorze (Room i cała gra) | `.\gradlew.bat :app:connectedDebugAndroidTest` | 10 z 10 |
-| Mutacyjne domeny (Pitest) | `.\gradlew.bat :domena:pitest` | 124 ze 142 mutantów zabitych, 87% |
+| Mutacyjne domeny (Pitest) | `.\gradlew.bat :domena:pitest` | 137 ze 160 mutantów zabitych, 86% |
 | Lint | `.\gradlew.bat :app:lintDebug` | 0 błędów |
 
 Kod powstawał w cyklu TDD: w historii commitów test jest przed kodem, który go spełnia („najpierw test”).
 
-**Pitest:** pokrycie linii to 95% (153 ze 161), a budowanie nie przechodzi poniżej 80% zabitych mutantów. Pominięte są tylko serializery JSON, które generuje kompilator. Pozostałe 18 mutantów to głównie kod, który Kotlin dopisuje sam (domyślne metody interfejsów i wnętrze `count`, `all`, `sortedBy`).
+**Pitest:** pokrycie linii to 94% (168 ze 178), a budowanie nie przechodzi poniżej 80% zabitych mutantów. Pominięte są tylko serializery JSON, które generuje kompilator. Pozostałe 23 mutanty to głównie kod, który Kotlin dopisuje sam (domyślne metody interfejsów i wnętrze `count`, `all`, `sortedBy`).
 
 **Pitest na Windowsie nie znajduje testów, gdy ścieżka do projektu ma polskie znaki.** Wtedy podłącz folder jako dysk i uruchom go stamtąd:
 
